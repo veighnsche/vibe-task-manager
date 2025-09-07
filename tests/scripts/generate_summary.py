@@ -36,6 +36,7 @@ HTML_TEMPLATE = """
                 <a href="test_report.html" class="list-group-item list-group-item-action"><strong>Test Results (Unit, Integration, E2E)</strong> &raquo;</a>
                 <a href="coverage/index.html" class="list-group-item list-group-item-action"><strong>Code Coverage Report</strong> &raquo;</a>
                 <a href="logs/app.log" class="list-group-item list-group-item-action"><strong>Application Logs</strong> &raquo;</a>
+                <a href="test_summary.md" class="list-group-item list-group-item-action"><strong>Test Summary</strong> &raquo;</a>
             </div>
 
             <h2>Visual Evidence (Screenshots)</h2>
@@ -94,6 +95,24 @@ def generate_screenshots_html(screenshots_dir: Path) -> str:
         '''
     return html
 
+def generate_summary(bundle_path: Path):
+    """Generate a comprehensive test summary including logs."""
+    summary = []
+    
+    # Add existing summary content
+    summary.append("# Test Execution Summary\n")
+    
+    # Add log file contents
+    log_path = bundle_path / 'logs/app.log'
+    if log_path.exists():
+        summary.append("## Application Logs\n\n")
+        with open(log_path) as f:
+            summary.append(f.read())
+    
+    # Save summary
+    with open(bundle_path / "test_summary.md", "w") as f:
+        f.write("\n".join(summary))
+
 def main():
     parser = argparse.ArgumentParser(description="Generate a proof bundle summary HTML page.")
     parser.add_argument("bundle_dir", type=str, help="Path to the proof_bundle directory.")
@@ -111,6 +130,8 @@ def main():
         provenance_data = json.load(f)
 
     screenshots_html = generate_screenshots_html(screenshots_dir)
+
+    generate_summary(bundle_path)
 
     final_html = HTML_TEMPLATE.format(
         revision_short=provenance_data.get('revision', 'N/A')[:12],

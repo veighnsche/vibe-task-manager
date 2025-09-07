@@ -5,11 +5,13 @@ from . import database
 from . import tasks
 
 # Configure logging to write to the path expected by the CI script.
+if not os.path.exists('proof_bundle/logs'):
+    os.makedirs('proof_bundle/logs')
 logging.basicConfig(
     level=logging.INFO,
     format='[%(asctime)s] [%(levelname)s] %(message)s',
     handlers=[
-        logging.FileHandler("proof_bundle/app.log"),
+        logging.FileHandler("proof_bundle/logs/app.log"),
         logging.StreamHandler()
     ]
 )
