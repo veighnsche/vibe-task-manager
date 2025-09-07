@@ -1,0 +1,52 @@
+name: Vibe Task Manager CI
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'examples/vibe-task-manager/**'
+  pull_request:
+    branches: [ main ]
+    paths:
+      - 'examples/vibe-task-manager/**'
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./examples/vibe-task-manager
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+      with:
+        fetch-depth: 0 # Fetches all history for git rev-parse
+
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.9'
+
+    - name: Create and activate virtual environment
+      run: |
+        python -m venv venv
+        source venv/bin/activate
+
+    - name: Install dependencies
+      run: pip install -r requirements.txt
+
+    - name: Run CI Script
+      # The script needs to be executable
+      run: |
+        chmod +x run_ci.sh
+        ./run_ci.sh .
+
+    - name: Upload Proof Bundle Artifact
+      if: ${{ !env.ACT }} # Do not upload artifacts when running in 'act'
+      uses: actions/upload-artifact@v4
+      with:
+        name: proof-bundle
+        path: examples/vibe-task-manager/proof_bundle/
+
+
