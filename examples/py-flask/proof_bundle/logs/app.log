@@ -1,0 +1,34 @@
+[2025-09-07 18:13:02,883] [INFO] FLOW: index - Rendering main page.
+[2025-09-07 18:13:02,900] [INFO] 127.0.0.1 - - [07/Sep/2025 18:13:02] "GET / HTTP/1.1" 200 -
+[2025-09-07 18:13:08,598] [INFO] 127.0.0.1 - - [07/Sep/2025 18:13:08] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+[2025-09-07 18:13:08,753] [INFO] FLOW: login - Rendering login page.
+[2025-09-07 18:13:08,758] [INFO] 127.0.0.1 - - [07/Sep/2025 18:13:08] "GET /login HTTP/1.1" 200 -
+[2025-09-07 18:13:09,160] [INFO] SECURITY: Attempting login for user 'admin'.
+[2025-09-07 18:13:09,160] [WARNING] SECURITY: Failed login attempt for user 'admin'.
+[2025-09-07 18:13:09,161] [INFO] 127.0.0.1 - - [07/Sep/2025 18:13:09] "[31m[1mPOST /login HTTP/1.1[0m" 401 -
+[2025-09-07 18:13:10,177] [INFO] SECURITY: Attempting login for user 'admin'.
+[2025-09-07 18:13:10,177] [INFO] SECURITY: Login successful for user 'admin'.
+[2025-09-07 18:13:10,178] [INFO] 127.0.0.1 - - [07/Sep/2025 18:13:10] "[32mPOST /login HTTP/1.1[0m" 302 -
+[2025-09-07 18:13:10,184] [INFO] FLOW: index - Rendering main page.
+[2025-09-07 18:13:10,186] [INFO] 127.0.0.1 - - [07/Sep/2025 18:13:10] "GET / HTTP/1.1" 200 -
+[2025-09-07 18:13:11,064] [INFO] FLOW: add_task - New task 'E2E Test Task - Process via Celery' (ID: 1) created.
+[2025-09-07 18:13:11,181] [INFO] FLOW: add_task - Dispatched task 1 for async processing.
+[2025-09-07 18:13:11,182] [INFO] 127.0.0.1 - - [07/Sep/2025 18:13:11] "[32mPOST /add_task HTTP/1.1[0m" 302 -
+[2025-09-07 18:13:11,186] [INFO] FLOW: index - Rendering main page.
+[2025-09-07 18:13:11,189] [INFO] 127.0.0.1 - - [07/Sep/2025 18:13:11] "GET / HTTP/1.1" 200 -
+[2025-09-07 18:13:18,344] [INFO] FLOW: index - Rendering main page.
+[2025-09-07 18:13:18,345] [INFO] 127.0.0.1 - - [07/Sep/2025 18:13:18] "GET / HTTP/1.1" 200 -
+[2025-09-07 18:13:18,477] [INFO] FLOW: index - Rendering main page.
+[2025-09-07 18:13:18,487] [INFO] FLOW: add_task - New task 'My New Test Task' (ID: 1) created.
+[2025-09-07 18:13:18,487] [INFO] FLOW: add_task - Dispatched task 1 for async processing.
+[2025-09-07 18:13:18,492] [INFO] FLOW: index - Rendering main page.
+[2025-09-07 18:13:18,498] [WARNING] FLOW: add_task - Failed to add task: description empty.
+[2025-09-07 18:13:18,501] [INFO] FLOW: index - Rendering main page.
+[2025-09-07 18:13:18,507] [INFO] SECURITY: Attempting login for user 'admin'.
+[2025-09-07 18:13:18,507] [INFO] SECURITY: Login successful for user 'admin'.
+[2025-09-07 18:13:18,510] [INFO] FLOW: index - Rendering main page.
+[2025-09-07 18:13:18,515] [INFO] SECURITY: Attempting login for user 'admin'.
+[2025-09-07 18:13:18,515] [WARNING] SECURITY: Failed login attempt for user 'admin'.
+[2025-09-07 18:13:18,520] [INFO] DATABASE: Created new database file.
+[2025-09-07 18:13:18,525] [INFO] DATABASE: Updated task 1 to status 'completed'.
+[2025-09-07 18:13:18,527] [WARNING] DATABASE: Task 999 not found for status update.

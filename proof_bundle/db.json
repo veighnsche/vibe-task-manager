@@ -1,0 +1,7 @@
+{
+  "users": {
+    "admin": "password123"
+  },
+  "tasks": {},
+  "next_task_id": 1
+}

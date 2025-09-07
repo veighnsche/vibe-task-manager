@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1>Task Manager</h1>
+    <p>This page demonstrates the primary user flow: adding and processing tasks.</p>
+
+    <div class="card mb-4">
+        <div class="card-header">Add a New Task</div>
+        <div class="card-body">
+            <form action="{{ url_for('add_task') }}" method="POST">
+                <div class="mb-3">
+                    <label for="description" class="form-label">Task Description</label>
+                    <input type="text" class="form-control" id="description" name="description" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Add Task</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">Current Tasks</div>
+        <div class="card-body">
+            <ul class="list-group">
+                {% for task in tasks %}
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <span>{{ task.description }}</span>
+                        <span class="badge bg-secondary rounded-pill">{{ task.status }}</span>
+                    </li>
+                {% else %}
+                    <li class="list-group-item">No tasks yet.</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+{% endblock %}
